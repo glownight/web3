@@ -1,23 +1,34 @@
 /**
- * 交易历史组件示例
- * 展示如何显示交易记录
+ * 交易历史组件 - 显示真实交易记录
  */
 
 import { useState } from "react";
+import { useWeb3, useTransactionHistory } from "@/hooks";
 import { Transaction } from "@/types";
-import { formatAddress, formatTimestamp } from "@/utils";
+import { formatAddress, formatTimestamp, formatBalance } from "@/utils";
 import styles from "./TransactionHistory.module.css";
 
 interface TransactionHistoryProps {
-  transactions: Transaction[];
+  // 可选：传入外部交易数据
+  transactions?: Transaction[];
 }
 
 export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
-  transactions,
+  transactions: externalTransactions,
 }) => {
+  const { provider, address } = useWeb3();
+  const {
+    transactions: realTransactions,
+    loading,
+    refetch,
+  } = useTransactionHistory(provider, address);
+
   const [filter, setFilter] = useState<"all" | "pending" | "confirmed" | "failed">(
     "all"
   );
+
+  // 使用真实交易数据，如果没有则使用外部传入的
+  const transactions = externalTransactions || realTransactions;
 
   const filteredTransactions =
     filter === "all" ? transactions : transactions.filter((tx) => tx.status === filter);
@@ -35,10 +46,24 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
     }
   };
 
+  if (!address) {
+    return (
+      <div className={styles.container}>
+        <h3 className={styles.title}>交易历史</h3>
+        <div className={styles.empty}>请先连接钱包查看交易历史</div>
+      </div>
+    );
+  }
+
   return (
     <div className={styles.container}>
       <div className={styles.header}>
-        <h3 className={styles.title}>交易历史</h3>
+        <div className={styles.titleRow}>
+          <h3 className={styles.title}>交易历史（真实数据）</h3>
+          <button className={styles.refreshButton} onClick={refetch} disabled={loading}>
+            {loading ? "🔄 加载中..." : "🔄 刷新"}
+          </button>
+        </div>
         <div className={styles.filters}>
           <button
             className={filter === "all" ? styles.filterActive : styles.filter}
@@ -67,8 +92,17 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
         </div>
       </div>
 
-      {filteredTransactions.length === 0 ? (
-        <div className={styles.empty}>暂无交易记录</div>
+      {loading && filteredTransactions.length === 0 ? (
+        <div className={styles.loading}>
+          <div className={styles.spinner}></div>
+          <p>正在查询区块链交易记录...</p>
+          <p className={styles.loadingHint}>这可能需要一些时间</p>
+        </div>
+      ) : filteredTransactions.length === 0 ? (
+        <div className={styles.empty}>
+          暂无交易记录
+          <p className={styles.emptyHint}>最近 1000 个区块内没有找到相关交易</p>
+        </div>
       ) : (
         <div className={styles.list}>
           {filteredTransactions.map((tx) => (
@@ -86,7 +120,7 @@ export const TransactionHistory: React.FC<TransactionHistoryProps> = ({
                 <div className={styles.txTime}>{formatTimestamp(tx.timestamp)}</div>
               </div>
               <div className={styles.txMeta}>
-                <span className={styles.txValue}>{tx.value} ETH</span>
+                <span className={styles.txValue}>{formatBalance(tx.value)} ETH</span>
                 <span className={`${styles.status} ${getStatusColor(tx.status)}`}>
                   {tx.status === "confirmed" && "已确认"}
                   {tx.status === "pending" && "待确认"}

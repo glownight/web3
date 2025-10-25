@@ -2,47 +2,72 @@
  * 应用主组件
  */
 
-import { WalletConnect, NetworkSwitcher } from "@/components";
+import {
+  WalletConnect,
+  NetworkSwitcher,
+  TokenTransfer,
+  AccountInfo,
+  QuickActions,
+  TransactionHistory,
+  TokenBalanceQuery,
+  BlockchainInfo,
+  AddressExplorer,
+} from "@/components";
 import { config } from "@/config";
 import styles from "./App.module.css";
 
 function App() {
   return (
     <div className={styles.app}>
-      <header className={styles.header}>
-        <h1 className={styles.title}>{config.app.name}</h1>
-        <p className={styles.subtitle}>
-          基于 React + TypeScript 的 Web3 应用框架
-        </p>
-      </header>
-
       <main className={styles.main}>
+        {/* 钱包连接 */}
         <section className={styles.section}>
-          <h2 className={styles.sectionTitle}>钱包连接</h2>
+          <h2 className={styles.sectionTitle}>🔐 钱包连接</h2>
           <WalletConnect />
         </section>
 
+        {/* 账户详情 */}
         <section className={styles.section}>
+          <AccountInfo />
+        </section>
+
+        {/* 网络切换 */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>🌐 切换网络</h2>
           <NetworkSwitcher />
         </section>
 
+        {/* 快捷操作 */}
         <section className={styles.section}>
-          <div className={styles.features}>
-            <h2 className={styles.sectionTitle}>项目特性</h2>
-            <ul className={styles.featureList}>
-              <li>✅ 组件化设计 - 每个功能模块独立封装</li>
-              <li>✅ Hook模式 - 逻辑与UI分离，便于测试和复用</li>
-              <li>✅ 类型安全 - 完整的TypeScript支持</li>
-              <li>✅ 样式分离 - CSS模块化，避免样式冲突</li>
-              <li>✅ 配置集中 - 环境配置统一管理</li>
-            </ul>
-          </div>
+          <QuickActions />
+        </section>
+
+        {/* 代币余额查询 */}
+        <section className={styles.section}>
+          <TokenBalanceQuery />
+        </section>
+
+        {/* 区块链信息 */}
+        <section className={styles.section}>
+          <BlockchainInfo />
+        </section>
+
+        {/* 地址浏览器 */}
+        <section className={styles.section}>
+          <AddressExplorer />
+        </section>
+
+        {/* 代币转账 */}
+        <section className={styles.section}>
+          <h2 className={styles.sectionTitle}>💸 ERC20 代币转账</h2>
+          <TokenTransfer />
+        </section>
+
+        {/* 交易历史（真实数据）*/}
+        <section className={styles.section}>
+          <TransactionHistory />
         </section>
       </main>
-
-      <footer className={styles.footer}>
-        <p>Version {config.app.version}</p>
-      </footer>
     </div>
   );
 }
