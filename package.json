@@ -1,7 +1,7 @@
 {
-  "name": "web3-react-app",
+  "name": "web3-fullstack-dapp",
   "version": "1.0.0",
-  "description": "A Web3 application built with React and TypeScript",
+  "description": "Enterprise-grade Web3 Full-Stack DApp with React, TypeScript, and Solidity",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -11,8 +11,25 @@
     "lint:fix": "eslint src --ext ts,tsx --fix",
     "type-check": "tsc --noEmit",
     "format": "prettier --write \"src/**/*.{ts,tsx,css}\"",
-    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\""
+    "format:check": "prettier --check \"src/**/*.{ts,tsx,css}\"",
+    "compile": "hardhat compile",
+    "test:contracts": "hardhat test",
+    "deploy:local": "hardhat run scripts/deploy.ts --network localhost",
+    "deploy:sepolia": "hardhat run scripts/deploy.ts --network sepolia",
+    "node": "hardhat node"
   },
+  "keywords": [
+    "web3",
+    "defi",
+    "nft",
+    "ethereum",
+    "solidity",
+    "react",
+    "typescript",
+    "dapp",
+    "blockchain",
+    "fullstack"
+  ],
   "dependencies": {
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
@@ -21,6 +38,7 @@
   "devDependencies": {
     "@types/react": "^18.2.43",
     "@types/react-dom": "^18.2.17",
+    "@types/node": "^20.10.4",
     "@typescript-eslint/eslint-plugin": "^6.14.0",
     "@typescript-eslint/parser": "^6.14.0",
     "@vitejs/plugin-react": "^4.2.1",
@@ -28,6 +46,12 @@
     "eslint-plugin-react-hooks": "^4.6.0",
     "eslint-plugin-react-refresh": "^0.4.5",
     "typescript": "^5.2.2",
-    "vite": "^5.0.8"
+    "vite": "^5.0.8",
+    "@nomicfoundation/hardhat-toolbox": "^4.0.0",
+    "@nomiclabs/hardhat-etherscan": "^3.1.7",
+    "@openzeppelin/contracts": "^5.0.0",
+    "hardhat": "^2.19.2",
+    "hardhat-gas-reporter": "^1.0.9",
+    "dotenv": "^16.3.1"
   }
 }
